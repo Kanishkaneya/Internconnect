@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Internships | InternConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; overflow-x: hidden; }
+        .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        
+        /* Cursor Bubble Effect */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-60px) scale(1.5); opacity: 0; }
+        }
+        .bubble {
+            position: absolute; pointer-events: none; border-radius: 50%;
+            background: radial-gradient(circle, rgba(59,130,246,0.6) 0%, rgba(147,51,234,0.2) 100%);
+            animation: floatUp 1s ease-out forwards; z-index: 9999;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 relative">
+
+    <!-- NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 py-4 relative">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <div class="bg-blue-600 text-white p-1.5 rounded-lg shadow-md">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight text-blue-900">InternConnect</span>
+            </a>
+            <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                <a href="index.html" class="hover:text-blue-600 transition">Home</a>
+                <a href="internships.html" class="text-blue-600 border-b-2 border-blue-600 pb-1">Internships</a>
+                <a href="companies.html" class="hover:text-blue-600 transition">Companies</a>
+                <a href="contact.html" class="hover:text-blue-600 transition">Contact</a>
+            </div>
+            
+            <div id="navAuthArea" class="hidden md:block"></div>
+
+            <!-- Mobile Menu Icon -->
+            <div class="md:hidden text-slate-600 cursor-pointer p-2" id="mobileMenuBtn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-lg flex-col p-6 space-y-4 md:hidden z-50 transition-all">
+            <a href="index.html" class="text-slate-600 font-medium hover:text-blue-600 block">Home</a>
+            <a href="internships.html" class="text-blue-600 font-bold block">Internships</a>
+            <a href="companies.html" class="text-slate-600 font-medium hover:text-blue-600 block">Companies</a>
+            <a href="contact.html" class="text-slate-600 font-medium hover:text-blue-600 block">Contact</a>
+            <div id="mobileAuthArea" class="pt-4 border-t border-slate-100 w-full"></div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="bg-slate-900 py-16 text-center text-white relative">
+        <div class="relative z-10 container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-black mb-6">Explore 100+ Open Roles</h1>
+            <div class="max-w-3xl mx-auto flex flex-col sm:flex-row bg-transparent sm:bg-white rounded-2xl sm:p-2 shadow-2xl gap-2">
+                <div class="flex-grow flex items-center px-4 bg-white rounded-xl py-3 sm:py-0">
+                    <svg class="w-6 h-6 text-slate-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="jobSearch" onkeyup="filterJobs()" placeholder="Search roles, companies..." class="w-full py-2 text-slate-900 outline-none text-lg bg-transparent">
+                </div>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition-colors w-full sm:w-auto">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="container mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
+        <!-- SIDEBAR FILTERS -->
+        <aside class="w-full lg:w-1/4">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm sticky top-24">
+                <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center">Filters</h3>
+                
+                <div class="mb-6">
+                    <h4 class="font-semibold text-slate-800 mb-3 text-sm uppercase tracking-wider">Work Mode</h4>
+                    <div class="space-y-3" id="modeFilters">
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="Remote" checked onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>Remote</span></label>
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="Hybrid" checked onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>Hybrid</span></label>
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="On-site" checked onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>On-Site</span></label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="font-semibold text-slate-800 mb-3 text-sm uppercase tracking-wider">Department</h4>
+                    <div class="space-y-3" id="deptFilters">
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="Engineering" onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>Software Engineering</span></label>
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="Design" onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>UI/UX Design</span></label>
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="Data" onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>Data & AI</span></label>
+                        <label class="flex items-center space-x-3 text-slate-600"><input type="checkbox" value="Marketing" onchange="filterJobs()" class="w-4 h-4 text-blue-600 rounded"><span>Marketing & Sales</span></label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- JOB LISTINGS -->
+        <main class="w-full lg:w-3/4">
+            <p class="mb-6 text-slate-600"><span id="jobCount" class="font-bold text-slate-900">0</span> roles found</p>
+            <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 1. Cursor Bubble Effect
+        document.addEventListener('mousemove', function(e) {
+            if(Math.random() > 0.15) return; 
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.style.left = e.pageX + 'px'; 
+            bubble.style.top = e.pageY + 'px';
+            const size = Math.random() * 20 + 10;
+            bubble.style.width = size + 'px'; 
+            bubble.style.height = size + 'px';
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 1000);
+        });
+
+        // 2. Mobile Menu & Auth Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            // Mobile toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if(mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('flex');
+                });
+            }
+
+            // Auth Check
+            const userData = JSON.parse(localStorage.getItem('internConnect_user'));
+            const authArea = document.getElementById('navAuthArea');
+            const mobileAuthArea = document.getElementById('mobileAuthArea');
+            
+            if (userData && userData.isLoggedIn) {
+                if(authArea) authArea.innerHTML = `<a href="profile.html" class="flex items-center space-x-2 bg-slate-100 text-slate-800 px-4 py-2 rounded-full font-bold hover:bg-slate-200 transition"><div class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">${userData.name.charAt(0).toUpperCase()}</div><span>My Profile</span></a>`;
+                if(mobileAuthArea) mobileAuthArea.innerHTML = `<a href="profile.html" class="block text-center bg-slate-100 text-slate-800 px-4 py-3 rounded-xl font-bold">My Profile</a>`;
+            } else {
+                if(authArea) authArea.innerHTML = `<a href="auth.html" class="bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-600/30">Sign In / Sign Up</a>`;
+                if(mobileAuthArea) mobileAuthArea.innerHTML = `<a href="auth.html" class="block text-center bg-blue-600 text-white px-4 py-3 rounded-xl font-bold">Sign In / Sign Up</a>`;
+            }
+        });
+
+        // 3. Fake Job Data Generator
+        const companies =[
+            { n: "Google", c: "bg-blue-500", l: "G" }, { n: "Microsoft", c: "bg-blue-600", l: "M" }, { n: "Amazon", c: "bg-orange-500", l: "A" },
+            { n: "Apple", c: "bg-slate-800", l: "A" }, { n: "Meta", c: "bg-blue-500", l: "M" }, { n: "Netflix", c: "bg-red-600", l: "N" }
+        ];
+
+        const rolesData =[
+            { t: "Software Eng Intern", d: "Engineering", tags: ["Java", "Python", "C++"], st: "$8,000/mo" },
+            { t: "Frontend Developer", d: "Engineering", tags:["React", "CSS", "JS"], st: "$7,000/mo" },
+            { t: "UI/UX Designer", d: "Design", tags: ["Figma", "Research"], st: "$6,000/mo" },
+            { t: "Data Analyst Intern", d: "Data", tags:["SQL", "Excel", "Tableau"], st: "₹50,000/mo" },
+            { t: "Product Marketing", d: "Marketing", tags:["SEO", "Strategy"], st: "$5,000/mo" }
+        ];
+
+        const locations =["Remote", "Remote", "Bangalore, India", "Hyderabad, India", "San Francisco, CA", "London, UK"];
+        const modes =["Remote", "Hybrid", "On-site"];
+
+        let allJobs =[];
+        let jobId = 1;
+
+        for(let i=0; i<100; i++) {
+            let comp = companies[Math.floor(Math.random() * companies.length)];
+            let role = rolesData[Math.floor(Math.random() * rolesData.length)];
+            let loc = locations[Math.floor(Math.random() * locations.length)];
+            let mode = loc === "Remote" ? "Remote" : modes[Math.floor(Math.random() * modes.length)];
+            
+            allJobs.push({
+                id: jobId++, title: role.t, company: comp.n, location: loc, type: mode,
+                department: role.d, stipend: role.st, tags: role.tags, color: comp.c, letter: comp.l
+            });
+        }
+
+        function filterJobs() {
+            const searchText = document.getElementById('jobSearch').value.toLowerCase();
+            const modeBoxes = document.querySelectorAll('#modeFilters input:checked');
+            const activeModes = Array.from(modeBoxes).map(cb => cb.value);
+            const deptBoxes = document.querySelectorAll('#deptFilters input:checked');
+            const activeDepts = Array.from(deptBoxes).map(cb => cb.value);
+
+            const grid = document.getElementById('jobsGrid');
+            grid.innerHTML = "";
+            let count = 0;
+            let savedJobs = JSON.parse(localStorage.getItem('internConnect_savedJobs')) ||[];
+
+            allJobs.forEach(job => {
+                const searchMatch = `${job.title} ${job.company} ${job.tags.join(" ")}`.toLowerCase().includes(searchText);
+                const modeMatch = activeModes.length === 0 || activeModes.includes(job.type);
+                const deptMatch = activeDepts.length === 0 || activeDepts.includes(job.department);
+
+                if (searchMatch && modeMatch && deptMatch) {
+                    count++;
+                    const tagsHtml = job.tags.map(t => `<span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-md border">${t}</span>`).join("");
+                    const isSaved = savedJobs.includes(job.id);
+                    const fill = isSaved ? "currentColor" : "none";
+                    const textColor = isSaved ? "text-blue-600" : "text-slate-300";
+
+                    grid.innerHTML += `
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 hover-lift relative flex flex-col justify-between h-full group">
+                            <div onclick="toggleSave(${job.id})" class="absolute top-6 right-6 ${textColor} hover:text-blue-600 cursor-pointer transition" title="Save Job">
+                                <svg class="w-6 h-6" fill="${fill}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-4 mb-5">
+                                    <div class="w-14 h-14 rounded-xl ${job.color} text-white flex items-center justify-center font-bold text-2xl shadow-sm">${job.letter}</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-slate-900 leading-tight">${job.title}</h3>
+                                        <p class="text-sm text-slate-500 font-medium">${job.company} • ${job.location}</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-6">${tagsHtml}</div>
+                            </div>
+                            <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                                <div class="flex flex-col">
+                                    <span class="text-xs text-slate-400 font-medium uppercase tracking-wide">Stipend</span>
+                                    <span class="font-bold text-slate-900">${job.stipend}</span>
+                                </div>
+                                <button onclick="openJobDetails(${job.id})" class="px-5 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-lg hover:bg-blue-600 transition shadow-md">Apply Now</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            document.getElementById('jobCount').innerText = count;
+        }
+
+        function toggleSave(jobId) {
+            const userData = JSON.parse(localStorage.getItem('internConnect_user'));
+            if (!userData || !userData.isLoggedIn) {
+                alert("Please Sign In to save jobs.");
+                window.location.href = "auth.html";
+                return;
+            }
+            const jobToSave = allJobs.find(j => j.id === jobId);
+            let savedJobsData = JSON.parse(localStorage.getItem('internConnect_savedJobsData')) ||[];
+            let savedJobsIds = JSON.parse(localStorage.getItem('internConnect_savedJobs')) ||[];
+
+            if (savedJobsIds.includes(jobId)) {
+                savedJobsIds = savedJobsIds.filter(id => id !== jobId);
+                savedJobsData = savedJobsData.filter(job => job.title !== jobToSave.title || job.company !== jobToSave.company);
+            } else {
+                savedJobsIds.push(jobId);
+                savedJobsData.push(jobToSave);
+            }
+            
+            localStorage.setItem('internConnect_savedJobs', JSON.stringify(savedJobsIds));
+            localStorage.setItem('internConnect_savedJobsData', JSON.stringify(savedJobsData));
+            filterJobs();
+        }
+
+        function openJobDetails(jobId) {
+            const selectedJob = allJobs.find(j => j.id === jobId);
+            localStorage.setItem('internConnect_viewingJob', JSON.stringify(selectedJob));
+            window.location.href = 'job-details.html';
+        }
+
+        filterJobs();
+    </script>
+</body>
+</html>

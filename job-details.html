@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details | InternConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Inter', sans-serif; background-color: #f8fafc; } </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- NAVIGATION -->
+    <nav class="bg-white border-b border-slate-200 py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 text-2xl font-extrabold text-blue-900">
+                <div class="bg-blue-600 text-white p-1.5 rounded-lg shadow-md">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                </div>
+                <span>InternConnect</span>
+            </a>
+            <a href="internships.html" class="text-slate-500 font-medium hover:text-blue-600">&larr; Back to Jobs</a>
+        </div>
+    </nav>
+
+    <!-- JOB DETAILS -->
+    <div class="container mx-auto px-6 py-12 max-w-4xl">
+        
+        <!-- Job Header Banner -->
+        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm mb-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-blue-50 to-transparent rounded-bl-full opacity-50 pointer-events-none"></div>
+            
+            <div class="flex items-center gap-6 mb-8 relative z-10">
+                <div id="jobIcon" class="w-20 h-20 rounded-2xl text-white flex items-center justify-center font-bold text-4xl shadow-md"></div>
+                <div>
+                    <h1 id="jobTitle" class="text-3xl font-black text-slate-900 mb-1">Loading Role...</h1>
+                    <p id="jobCompany" class="text-lg text-slate-500 font-medium">Loading Company...</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-6 border-y border-slate-100 mb-8">
+                <div>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wide mb-1">Stipend</p>
+                    <p id="jobStipend" class="font-bold text-slate-900 text-lg">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wide mb-1">Location</p>
+                    <p id="jobLocation" class="font-bold text-slate-900 text-lg">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wide mb-1">Work Mode</p>
+                    <p id="jobType" class="font-bold text-slate-900 text-lg">-</p>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wide mb-1">Department</p>
+                    <p id="jobDept" class="font-bold text-slate-900 text-lg">-</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">About The Role</h3>
+            <p class="text-slate-600 leading-relaxed mb-6">
+                Join our world-class team as an intern for the Summer of 2026. You will collaborate closely with experienced professionals, contribute to high-impact projects, and gain real-world industry experience. We are looking for passionate, driven students who are eager to learn and innovate.
+            </p>
+
+            <h3 class="text-xl font-bold mb-4">What You'll Need</h3>
+            <ul class="list-disc pl-5 text-slate-600 space-y-2 mb-10" id="jobRequirements">
+                <li>Currently pursuing a relevant degree.</li>
+                <li>Strong problem-solving and communication skills.</li>
+                <li>Familiarity with modern tools and tech stack.</li>
+            </ul>
+
+            <!-- Application Box -->
+            <div class="bg-blue-50 border border-blue-100 rounded-2xl p-6 text-center">
+                <h3 class="text-xl font-bold text-blue-900 mb-2">Ready to launch your career?</h3>
+                <p class="text-blue-700 mb-6">Your InternConnect profile and resume will be sent directly to the recruiter.</p>
+                <button id="submitApplicationBtn" onclick="submitApplication()" class="w-full md:w-auto px-10 py-4 bg-blue-600 text-white font-bold text-lg rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/30">
+                    Confirm & Apply Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL (Hidden by default) -->
+    <div id="successModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl transform scale-95 transition-transform">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h2 class="text-2xl font-black mb-2">Application Sent!</h2>
+            <p class="text-slate-500 mb-6">Your profile was successfully submitted to the company. You can track this in your dashboard.</p>
+            <button onclick="window.location.href='profile.html'" class="w-full py-3 bg-slate-900 text-white font-bold rounded-xl hover:bg-slate-800">Go to My Profile</button>
+        </div>
+    </div>
+
+    <script>
+        let currentJob = null;
+
+        // Load Job Details on page load
+        window.onload = function() {
+            currentJob = JSON.parse(localStorage.getItem('internConnect_viewingJob'));
+            
+            if (!currentJob) {
+                alert("No job selected. Redirecting...");
+                window.location.href = "internships.html";
+                return;
+            }
+
+            // Populate HTML with the dynamic job data
+            document.getElementById('jobTitle').innerText = currentJob.title;
+            document.getElementById('jobCompany').innerText = currentJob.company;
+            document.getElementById('jobStipend').innerText = currentJob.stipend;
+            document.getElementById('jobLocation').innerText = currentJob.location;
+            document.getElementById('jobType').innerText = currentJob.type;
+            document.getElementById('jobDept').innerText = currentJob.department;
+            
+            const icon = document.getElementById('jobIcon');
+            icon.innerText = currentJob.letter;
+            icon.className = `w-20 h-20 rounded-2xl text-white flex items-center justify-center font-bold text-4xl shadow-md ${currentJob.color}`;
+
+            // Add dynamic tags to requirements
+            currentJob.tags.forEach(tag => {
+                document.getElementById('jobRequirements').innerHTML += `<li>Experience or knowledge in <b>${tag}</b>.</li>`;
+            });
+        };
+
+        function submitApplication() {
+            // Check if user is logged in
+            const userData = JSON.parse(localStorage.getItem('internConnect_user'));
+            if (!userData || !userData.isLoggedIn) {
+                alert("You must be signed in to apply.");
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            // Save to "Applied Jobs" in local storage
+            let appliedJobs = JSON.parse(localStorage.getItem('internConnect_appliedJobs')) ||[];
+            
+            // Prevent duplicate applications
+            if (appliedJobs.some(job => job.id === currentJob.id)) {
+                alert("You have already applied for this role!");
+                return;
+            }
+
+            appliedJobs.push({
+                ...currentJob,
+                appliedDate: new Date().toLocaleDateString()
+            });
+            localStorage.setItem('internConnect_appliedJobs', JSON.stringify(appliedJobs));
+
+            // Show Success Modal
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.children[0].classList.remove('scale-95');
+            modal.children[0].classList.add('scale-100');
+        }
+    </script>
+</body>
+</html>
